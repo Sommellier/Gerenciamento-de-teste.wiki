@@ -78,3 +78,9 @@ Requisitos Não-Funcionais (NRF):
 | RNF04  | O sistema deve garantir segurança nas APIs, com autenticação JWT e validação dos dados.                           |
 
 # Representação dos Requisitos
+
+Para complementar a especificação dos requisitos funcionais, foram elaborados diagramas de casos de uso que representam visualmente as interações entre os usuários (atores) e o sistema. Esses diagramas ajudam a identificar de forma clara as funcionalidades esperadas, facilitando a validação com stakeholders e a organização do desenvolvimento. Cada caso de uso reflete um requisito funcional descrito anteriormente, como cadastro de usuários, criação de cenários de teste, upload de evidências e geração de relatórios.
+
+![Figura 1 - Casos de usos de cadastro, login e recuperação de senha](docs/casos%20de%20usos/Casos%20de%20uso%20-%20login.png)
+
+
