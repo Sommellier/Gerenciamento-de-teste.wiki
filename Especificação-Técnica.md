@@ -81,7 +81,7 @@ Requisitos Não-Funcionais (NRF):
 
 Para complementar a especificação dos requisitos funcionais, foram elaborados diagramas de casos de uso que representam visualmente as interações entre os usuários (atores) e o sistema. Esses diagramas ajudam a identificar de forma clara as funcionalidades esperadas, facilitando a validação com stakeholders e a organização do desenvolvimento. Cada caso de uso reflete um requisito funcional descrito anteriormente, como cadastro de usuários, criação de cenários de teste, upload de evidências e geração de relatórios.
 
-![Figura 1 - Casos de uso de cadastro, login e recuperação de senha](docs/casos_de_usos/Casos_de_uso_login.png)
+![Figura 1 - Casos de uso de cadastro, login e recuperação de senha](docs/casos_de_usos/casos_de_uso_login.png)
 
 
 
