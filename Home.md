@@ -26,6 +26,6 @@ A plataforma utiliza tecnologias modernas como Vue.js + Quasar no frontend, Node
 
 ## Documentação
 
-[Descrição do Projeto](#https://github.com/Sommellier/Gerenciamento-de-teste/wiki/Descrição-do-projeto)  
+[Descrição do Projeto].(#https://github.com/Sommellier/Gerenciamento-de-teste/wiki/Descrição-do-projeto)  
 [Especificação Técnica](https://github.com/Sommellier/CatolicaSC-Portfolio/wiki/Descrição-do-projeto)  
 [Próximos passos](https://github.com/Sommellier/CatolicaSC-Portfolio/wiki/Especificação-Técnica)  
