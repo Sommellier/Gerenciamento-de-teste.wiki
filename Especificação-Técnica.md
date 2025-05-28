@@ -77,7 +77,7 @@ Requisitos Não-Funcionais (NRF):
 | RNF03  | As evidências de teste devem ser armazenadas com integridade e associadas corretamente aos cenários.              |
 | RNF04  | O sistema deve garantir segurança nas APIs, com autenticação JWT e validação dos dados.                           |
 
-# Representação dos Requisitos
+# Diagrama de casos de usos
 
 Para complementar a especificação dos requisitos funcionais, foram elaborados diagramas de casos de uso que representam visualmente as interações entre os usuários (atores) e o sistema. Esses diagramas ajudam a identificar de forma clara as funcionalidades esperadas, facilitando a validação com stakeholders e a organização do desenvolvimento. Cada caso de uso reflete um requisito funcional descrito anteriormente, como cadastro de usuários, criação de cenários de teste, upload de evidências e geração de relatórios.
 
