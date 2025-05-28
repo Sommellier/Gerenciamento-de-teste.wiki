@@ -24,17 +24,6 @@ A plataforma utiliza tecnologias modernas como Vue.js + Quasar no frontend, Node
 
 ---
 
-## Objetivos do Projeto
-
-- Desenvolver uma aplicação web para cadastro, organização e acompanhamento de cenários de teste manuais;
-- Permitir associação de cenários a funcionalidades, requisitos ou módulos;
-- Implementar controle de execução de testes, registro de resultados e armazenamento de evidências;
-- Gerar relatórios gerenciais filtráveis por status, projeto, responsável e funcionalidades;
-- Oferecer uma interface responsiva, intuitiva e de fácil navegação para testadores, desenvolvedores e gestores de QA;
-- Melhorar a rastreabilidade dos testes e apoiar a tomada de decisões com base em dados.
-
----
-
 ## Documentação
 
 [Descrição do Projeto](#)  
