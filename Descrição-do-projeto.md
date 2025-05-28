@@ -1,6 +1,6 @@
 # Sistema de Gerenciamento de Cenários de Teste QA
 
-##  Descrição Resumida
+##  Descrição do projeto
 
 O tema do projeto é uma aplicação web para organização e gerenciamento de cenários de teste no contexto de Quality Assurance (QA). A plataforma permite documentar cenários, acompanhar execuções, registrar evidências e gerar relatórios, promovendo rastreabilidade, padronização e melhoria no processo de testes manuais.
 
