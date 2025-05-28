@@ -81,7 +81,16 @@ Requisitos Não-Funcionais (NRF):
 
 Para complementar a especificação dos requisitos funcionais, foram elaborados diagramas de casos de uso que representam visualmente as interações entre os usuários (atores) e o sistema. Esses diagramas ajudam a identificar de forma clara as funcionalidades esperadas, facilitando a validação com stakeholders e a organização do desenvolvimento. Cada caso de uso reflete um requisito funcional descrito anteriormente, como cadastro de usuários, criação de cenários de teste, upload de evidências e geração de relatórios.
 
-![Figura 1 - Casos de uso de cadastro, login e recuperação de senha](docs/casos_de_usos/casos_de_uso_login.png)
+Os casos de uso estão divididos em 5 diagramas
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sommellier/Gerenciamento-de-teste/main/docs/casos_de_usos/casos_de_uso_login.png" alt="Figura 1 - Casos de uso de cadastro, login e recuperação de senha" width="600">
+</p>
+<p align="center"><em>Figura 1 – Casos de uso do cadastro, login e alteração de senha</em></p>
+
+O diagrama de casos de uso acima representa as funcionalidades relacionadas à autenticação de usuários na plataforma de testes QA. Ele inclui as ações principais disponíveis para o ator "Usuário", como cadastrar uma nova conta, realizar login no sistema e recuperar ou alterar a senha, estando alinhado com os requisitos funcionais RF01, RF02 e RF03.
+
+
 
 
 
