@@ -239,17 +239,95 @@ O diagrama de componentes detalha a arquitetura interna da API Backend da plataf
 
 O ator Usuário interage com o Frontend (implementado com Quasar + Vue.js), que se comunica com o Backend API (desenvolvido em Node.js + Express) via REST (JSON/HTTPS). A API é composta por diversos componentes responsáveis por áreas específicas da lógica de negócio:
 
-- Auth Controller: Gerencia autenticação, login e cadastro de usuários, utilizando JWT.
-- Project Controller: Responsável pela criação e edição de projetos de teste.
-- TestCase Controller: Manipula os cenários de teste.
-- Execution Controller: Lida com o processo de execução dos testes.
-- Report Service: Gera relatórios analíticos em PDF/CSV com dados filtrados.
-- File Upload Service: Trata o upload e associação de evidências aos testes.
-- Security Component (Middleware): Implementa camadas de segurança, como validação de JWT, proteção contra CSRF e XSS.
+- **Auth Controller:** Gerencia autenticação, login e cadastro de usuários, utilizando JWT.
+- **Project Controller:** Responsável pela criação e edição de projetos de teste.
+- **TestCase Controller:** Manipula os cenários de teste.
+- **Execution Controller:** Lida com o processo de execução dos testes.
+- **Report Service:** Gera relatórios analíticos em PDF/CSV com dados filtrados.
+- **File Upload Service:** Trata o upload e associação de evidências aos testes.
+- **Security Component (Middleware):** Implementa camadas de segurança, como validação de JWT, proteção contra CSRF e XSS.
 
 Esses componentes acessam dois contêineres externos:
 
-- Database (PostgreSQL): Armazena todos os dados estruturados da aplicação (usuários, projetos, execuções, cenários e evidências).
-- File Storage (Local ou em Nuvem como AWS S3): Responsável por guardar os arquivos de evidência enviados pelos usuários (imagens, vídeos, documentos).
+- **Database (PostgreSQL):** Armazena todos os dados estruturados da aplicação (usuários, projetos, execuções, cenários e evidências).
+- **File Storage** (Local ou em Nuvem como AWS S3): Responsável por guardar os arquivos de evidência enviados pelos usuários (imagens, vídeos, documentos).
 
 Essa organização fortalece a separação de responsabilidades, facilita a escalabilidade e melhora a testabilidade individual de cada módulo, promovendo boas práticas de desenvolvimento orientado a serviços.
+
+# Stack Tecnológica
+
+### Linguagem de programação
+
+- **JavaScript / TypeScript:** Utilizadas no frontend (Vue.js) e backend (Node.js). TypeScript garante tipagem estática e maior segurança no código, evitando erros em tempo de execução.
+- **SQL (PostgreSQL):** Utilizada para manipulação de dados relacionais com alto desempenho, integridade e suporte a relacionamentos complexos.
+
+### Frameworks e Bibliotecas:
+
+Frontend (interface web):
+
+- **Vue.js: Framework** progressivo, com curva de aprendizado acessível e alta produtividade no desenvolvimento de interfaces dinâmicas.
+- **Quasar Framework:** Baseado em Vue.js, permite criação rápida de interfaces responsivas com componentes prontos e compatibilidade mobile/desktop.
+
+Backend (lógica de negócio):
+
+- **Node.js:** Ambiente leve e escalável para execução de código JavaScript no servidor.
+- **Express.js:** Framework web minimalista e flexível para construção de APIs RESTful.
+- **Prisma ORM:** Mapeamento objeto-relacional (ORM) moderno e seguro, facilita a integração com PostgreSQL.
+
+### Autenticação e Segurança:
+
+- **JWT (jsonwebtoken):** Geração de tokens seguros para autenticação de sessões.
+- **Bcrypt.js:** Hash de senhas de forma segura e resistente a ataques.
+
+**Upload e Armazenamento:**
+
+- **Multer:** Middleware para upload de arquivos no backend.
+
+Relatórios:
+
+- **pdfkit / json2csv:** Bibliotecas para geração de relatórios em PDF e CSV.
+
+**Ferramentas de Desenvolvimento e Gestão de Projeto**
+
+- **Visual Studio Code:** IDE leve, com suporte a extensões de Vue, Node e integração com Git.
+- **Git e Github:** Controle de versão, documentação e colaboração entre integrantes.
+- **Postman:** Testes de APIs RESTful durante o desenvolvimento backend.
+- **GitHub Projects:** Gestão de tarefas, sprints e acompanhamento do progresso do projeto.
+
+Banco de Dados:
+
+- **PostgreSQL:** Banco de dados relacional robusto, ideal para manter integridade entre entidades como cenários, execuções, usuários e evidências. Suporta relacionamentos complexos, controle de transações e segurança avançada.
+
+# Considerações de Segurança
+
+A segurança é um aspecto crítico em qualquer sistema que lide com dados sensíveis, como credenciais de acesso, informações de usuários e arquivos enviados. No projeto de gerenciamento de cenários de teste QA, as considerações de segurança são fundamentais para garantir a integridade dos dados, a proteção contra acessos não autorizados e a confidencialidade das informações tratadas.
+
+### Autenticação e Controle de Acesso
+
+Uma das primeiras camadas de segurança será o controle de autenticação, utilizando JSON Web Tokens (JWT) para garantir que apenas usuários autenticados tenham acesso às funcionalidades da plataforma. Os tokens JWT serão gerados após o login e utilizados para validar a identidade do usuário em cada requisição subsequente, com um tempo de expiração para reduzir os riscos de uso indevido. Além disso, o sistema adotará um controle de permissões baseado em papéis (por exemplo, Testador, Desenvolvedor, Gestor de QA) para garantir que os usuários acessem apenas as funcionalidades que lhes são permitidas.
+
+### Criptografia de Dados Sensíveis
+
+As senhas dos usuários serão armazenadas de forma criptografada utilizando a biblioteca bcrypt.js. Isso assegura que mesmo em caso de violação de segurança no banco de dados, as senhas não poderão ser recuperadas ou utilizadas de forma indevida. Para garantir a confidencialidade dos dados durante a comunicação entre cliente e servidor, todo o tráfego será protegido com HTTPS, utilizando SSL/TLS para a encriptação dos dados em trânsito.
+
+### Proteção Contra Vulnerabilidades Comuns
+
+Diversas vulnerabilidades comuns em aplicações web serão mitigadas:
+
+- Proteção contra Cross-Site Scripting (XSS): A entrada de dados será cuidadosamente validada e sanitizada para evitar que scripts maliciosos sejam injetados nas páginas, protegendo tanto o sistema quanto os usuários finais.
+- Proteção contra Cross-Site Request Forgery (CSRF): O sistema utilizará tokens anti-CSRF em todas as requisições que modificam dados no servidor, garantindo que as solicitações só possam ser realizadas a partir da própria interface de usuário e não por ataques externos.
+- Prevenção contra SQL Injection: Embora o uso do ORM Prisma reduza significativamente o risco de injeção SQL, validações adicionais e práticas seguras serão adotadas para garantir que todas as entradas de dados sejam corretamente tratadas, impedindo a execução de comandos maliciosos no banco de dados.
+- Validação e Sanitização de Arquivos: Os arquivos enviados pelos usuários, como evidências de teste, serão validados quanto ao tipo e tamanho. Apenas formatos permitidos (imagens, vídeos e documentos) serão aceitos, evitando o upload de arquivos executáveis ou maliciosos. Além disso, os nomes dos arquivos serão sanitizados para prevenir ataques por injeção ou manipulação de caminho.
+
+### Gerenciamento de Sessões
+
+Para garantir a segurança durante as sessões de usuário, o sistema implementará controle de sessões robusto, com tokens JWT com tempo de expiração configurável. Caso o usuário permaneça inativo por um período prolongado, a sessão será automaticamente invalidada, exigindo novo login. Além disso, o logout será completamente gerenciado, garantindo que a sessão seja encerrada corretamente.
+
+### Monitoramento e Auditoria
+
+A plataforma também será projetada para realizar o monitoramento constante de atividades suspeitas. Serão registrados logs de eventos críticos, como falhas de autenticação, tentativas de acesso não autorizado e alterações de dados. Esses logs permitirão a auditoria do sistema e poderão ser utilizados em investigações, caso necessário.
+
+### Backup e Recuperação de Dados
+
+A segurança também envolve garantir que os dados possam ser recuperados em caso de falha. O sistema realizará backups regulares do banco de dados e das evidências de testes armazenadas, protegendo esses dados contra perdas acidentais ou ataques de ransomware.
+
