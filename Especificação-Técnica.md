@@ -90,7 +90,166 @@ Os casos de uso estão divididos em 5 diagramas
 
 O diagrama de casos de uso acima representa as funcionalidades relacionadas à autenticação de usuários na plataforma de testes QA. Ele inclui as ações principais disponíveis para o ator "Usuário", como cadastrar uma nova conta, realizar login no sistema e recuperar ou alterar a senha, estando alinhado com os requisitos funcionais RF01, RF02 e RF03.
 
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/casos_de_usos/casos_de%20uso_projetos.png?raw=true" alt="Figura 2 - Casos de uso do gerenciamento de projetos de teste" width="600">
+</p>
+<p align="center"><em>Figura 2 – Casos de uso do gerenciamento de projetos de teste</em></p>
 
+O diagrama de casos de uso da figura 2 representa as funcionalidades relacionadas à criação, visualização e manutenção de projetos de teste na plataforma QA. O ator "Usuário Autenticado" interage com o sistema para realizar ações essenciais como criar novos projetos de teste, listar projetos existentes e editar ou excluir projetos previamente cadastrados. Essas ações estão diretamente ligadas aos requisitos funcionais RF04, RF14 e RF15, permitindo que o usuário mantenha o controle sobre os projetos em andamento dentro da aplicação.
 
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/casos_de_usos/casos_de%20uso_relatorios.png?raw=true" alt="Figura 3 – Casos de uso da geração e exportação de relatório" width="600">
+</p>
+<p align="center"><em>Figura 3 – Casos de uso da geração e exportação de relatórios</em></p>
 
+O diagrama de casos de uso da figura 3 representa as funcionalidades voltadas à análise de resultados por meio da geração de relatórios na plataforma QA. O ator "Usuário Autenticado" pode gerar relatórios filtrando os dados por projeto, status de execução ou responsável pelos testes. Como parte integrante desse processo, o sistema permite a exportação dos relatórios em formato PDF, funcionalidade incluída automaticamente sempre que um relatório é gerado. Esse diagrama está alinhado aos requisitos funcionais RF12 e RF13.
 
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/casos_de_usos/casos_de_uso_cenarios_testes.png?raw=true" alt="Figura 4 – Casos de uso da criação e gerenciamento de cenários de teste" width="600">
+</p>
+<p align="center"><em>Figura 4 – Casos de uso da criação e gerenciamento de cenários de teste</em></p>
+
+O diagrama de casos de uso da figura 4 representa as funcionalidades oferecidas ao "Usuário Autenticado" para gerenciar cenários de teste na plataforma QA. As ações incluem listar os cenários cadastrados, criar novos cenários de teste, editar ou excluir os existentes e associá-los a requisitos ou funcionalidades específicas do sistema. Essas interações são fundamentais para garantir a rastreabilidade e a organização das atividades de Quality Assurance, estando relacionadas aos requisitos funcionais RF05, RF06, RF14 e RF15.
+
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/casos_de_usos/casos_de_uso_cenarios_testes.png?raw=true" alt="Figura 5 – Casos de uso da execução de cenários de teste" width="600">
+</p>
+<p align="center"><em>Figura 5 – Casos de uso da execução de cenários de teste</em></p>
+
+O diagrama de casos de uso da figura 5 apresenta as funcionalidades relacionadas à execução prática dos cenários de teste na plataforma QA. O ator "Usuário Autenticado" pode realizar o upload de evidências (como prints e documentos), comentar cenários ou execuções, consultar o histórico de execuções anteriores, atribuir responsáveis para a realização dos testes e registrar os resultados obtidos. Essas funcionalidades são essenciais para garantir a rastreabilidade, a colaboração entre membros da equipe e a documentação eficiente do processo de Quality Assurance. Os casos de uso aqui apresentados estão alinhados aos requisitos funcionais RF07, RF08, RF09, RF10 e RF11.
+
+# Discussão sobre as Escolhas de Design
+
+O sistema foi concebido com base em uma arquitetura modular e na aplicação do padrão MVC (Model-View-Controller), tanto no frontend quanto no backend, visando organização, escalabilidade e manutenibilidade.
+A separação entre frontend (Vue.js + Quasar), backend (Node.js + Express) e o banco de dados relacional (PostgreSQL) permite que cada módulo evolua de forma independente, além de facilitar testes, manutenções e futuras integrações com outras ferramentas de QA, como JIRA ou ferramentas de CI/CD.
+
+### Visão Inicial da Arquitetura
+
+A arquitetura do sistema está organizada em cinco componentes principais, que interagem de forma integrada para garantir uma experiência fluida ao usuário, processamento eficiente e armazenamento seguro das informações.
+
+### Interface Web (Frontend)
+
+Responsável por toda a interação com o usuário, construída com Vue.js e Quasar Framework. Esta interface permitirá:
+
+- Cadastro e login de usuários.
+- Criação e gerenciamento de projetos e cenários de teste.
+- Execução de testes e registro de resultados.
+- Upload e visualização de evidências.
+- Acompanhamento de indicadores e relatórios.
+
+### API Backend (Node.js + Express)
+
+Camada intermediária que gerencia a lógica de negócio e o acesso aos dados, estruturada em controladores e serviços:
+
+- Validação e autenticação de usuários (JWT).
+- Gerenciamento de projetos, cenários e execuções.
+- Processamento de uploads de evidências.
+- Geração de relatórios filtráveis e exportáveis.
+
+### Módulo de Upload e Armazenamento de Evidências
+
+Componente responsável por tratar os arquivos enviados como evidência, como imagens, vídeos ou documentos:
+
+- Validação de formatos e tamanhos.
+- Armazenamento seguro no banco de dados.
+- Associação direta com cenários e execuções específicas.
+
+### Módulo de Relatórios e Indicadores
+
+Responsável pela análise dos dados e geração de relatórios gerenciais:
+
+- Rumo por projeto, por testador, por funcionalidade ou status.
+- Gráficos de cobertura de testes, taxa de sucesso e evolução por sprint.
+
+### Banco de Dados (PostgreSQL)
+
+Base relacional estruturada para garantir persistência e integridade dos dados, incluindo:
+
+- Informações de usuários, autenticação e permissões.
+- Projetos, cenários, execuções, evidências e comentários.
+- Logs de alterações e histórico de execução.
+
+A comunicação entre os módulos ocorrerá via requisições REST em formato JSON, garantindo interoperabilidade entre tecnologias distintas e fácil manutenção futura.
+
+# Padrões de Arquitetura
+
+Para garantir a organização, escalabilidade e manutenibilidade do sistema, foram adotados dois principais padrões arquiteturais: o padrão MVC (Model-View-Controller) e a separação lógica em microsserviços.
+
+### Padrão MVC (Model-View-Controller)
+
+Aplicado tanto no frontend (Vue.js + Quasar) quanto no backend (Node.js + Express), o padrão MVC assegura a separação de responsabilidades e a clareza no desenvolvimento de funcionalidades.
+
+- Model (Modelo): Representa as entidades do sistema como usuários, projetos, cenários, execuções e evidências. Esses modelos são manipulados por meio de um ORM (Prisma), permitindo consultas seguras e performáticas no PostgreSQL.
+- View (Visão): Refere-se à interface de usuário desenvolvida com componentes Vue.js, seguindo os princípios de design responsivo e acessibilidade, permitindo interações intuitivas para todas as ações do sistema.
+- Controller (Controlador): Responsável por receber requisições, aplicar regras de negócio, validar dados e acionar os serviços adequados. Cada funcionalidade possui seu controlador específico (ex: AuthController, TestCaseController, ExecutionController).
+
+### Arquitetura modular (separação lógica de responsabilidade)
+
+Embora o sistema seja implementado em uma única aplicação, os módulos são organizados de forma lógica e desacoplada, permitindo maior independência entre os componentes internos. Isso facilita futuras expansões, como:
+
+- Módulo de Upload de Evidências: Responsável por gerenciar o upload, validação e armazenamento de arquivos, como imagens e PDFs, seja no sistema de arquivos local ou em serviços externos (ex.: AWS S3).
+- Módulo de Relatórios: Encapsula a geração e exportação de relatórios, permitindo filtrar e consolidar dados de projetos, cenários e execuções.
+
+Essa abordagem promove:
+
+- Manutenção facilitada, já que cada módulo possui uma responsabilidade bem definida dentro da aplicação.
+- Evolução contínua, permitindo introduzir novas funcionalidades ou até mesmo transformar módulos em microsserviços no futuro, sem impacto nas partes críticas do sistema.
+- Reutilização de código, como middlewares de autenticação, validações genéricas, serviços utilitários e integração com banco de dados ou armazenamento de evidências.
+
+# Modelo C4 na Arquitetura
+
+O sistema foi modelado utilizando o C4 Model, que permite visualizar sua arquitetura em diferentes níveis de abstração:
+
+- Nível 1 – Contexto: Define a visão geral da plataforma QA.
+- Nível 2 – Contêineres: Demonstra como o sistema é dividido em contêineres, como o frontend (Vue.js + Quasar), backend (Node.js + Express), banco de dados (PostgreSQL) e serviços auxiliares, como o serviço de relatórios e o serviço de upload de evidências.
+- Nível 3 – Componentes: Detalha os componentes internos de cada contêiner, como os controllers (AuthController, ProjectController, TestCaseController, ExecutionController), os serviços e os modelos ORM (Prisma).
+
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/Diagrama%20c4/Contexto.png?raw=true" alt="Figura 6 – Diagrama de Contexto do Sistema de Gerenciamento de Testes QA" width="600">
+</p>
+<p align="center"><em>Figura 6 – Diagrama de Contexto do Sistema de Gerenciamento de Testes QA</em></p>
+
+O diagrama de contexto acima apresenta uma visão macro da arquitetura lógica do sistema de gerenciamento de testes QA, com base no modelo C4 - nível de contexto. Ele descreve a interação do ator principal (Usuário) com os principais componentes do sistema, ilustrando o fluxo de acesso e responsabilidades entre as camadas.
+O Usuário, representado como ator externo, interage inicialmente com o Frontend, uma interface web desenvolvida com Vue.js e Quasar, responsável por proporcionar uma experiência visual e funcional completa para as atividades de cadastro, execução e acompanhamento dos projetos de teste.
+O Frontend, por sua vez, se comunica diretamente com o Backend, implementado em Node.js com Express, que centraliza toda a lógica de negócio, controle de autenticação e gerenciamento das regras do sistema.
+Por fim, o Backend acessa o Database, um banco de dados relacional PostgreSQL, responsável pelo armazenamento persistente e estruturado das informações — incluindo usuários, projetos, cenários, execuções, evidências e logs de alterações.
+Esse diagrama reforça a separação de responsabilidades, a comunicação em camadas e a arquitetura modular, garantindo escalabilidade, manutenibilidade e segurança para o sistema como um todo.
+
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/Diagrama%20c4/Container.png?raw=true" alt="Figura 7 – Diagrama de Contêineres do Sistema de Gerenciamento de Cenários de Teste QA" width="600">
+</p>
+<p align="center"><em>Figura 7 – Diagrama de Contêineres do Sistema de Gerenciamento de Cenários de Teste QA</em></p>
+
+O diagrama de contêineres detalha a estrutura interna do sistema, destacando os principais componentes (contêineres) responsáveis por executar as funcionalidades da aplicação e suas interações.
+O ator Usuário interage com o sistema por meio de um Frontend desenvolvido com Vue.js e Quasar, que oferece funcionalidades como autenticação, criação e visualização de projetos, cenários, execuções e relatórios. Esse frontend se comunica com o Backend, uma API REST desenvolvida com Node.js, Express e Prisma, responsável por processar as regras de negócio, autenticação via JWT e persistência de dados.
+A API se conecta a dois contêineres principais de suporte:
+
+- Database: um banco de dados relacional PostgreSQL utilizado para armazenar todas as entidades estruturadas do sistema (usuários, projetos, cenários, execuções, evidências, etc.).
+
+- Armazenamento de Evidências: representa o subsistema de arquivos, que pode ser implementado com sistema de arquivos local ou um serviço em nuvem como AWS S3, destinado a armazenar evidências como imagens e documentos.
+
+As comunicações são realizadas por meio de protocolos seguros (HTTPS/JSON para API e PostgreSQL Protocol para o banco de dados), garantindo integridade e segurança nas trocas de informação.
+
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/Diagrama%20c4/Componentes.png?raw=true" alt="Figura 8 – Diagrama de Componentes do Sistema de Gerenciamento de Cenários de Teste QA" width="600">
+</p>
+<p align="center"><em>Figura 8 – Diagrama de Componentes do Sistema de Gerenciamento de Cenários de Teste QA</em></p>
+
+O diagrama de componentes detalha a arquitetura interna da API Backend da plataforma de gerenciamento de testes QA, destacando os principais módulos que compõem sua estrutura lógica. Esse nível de detalhamento permite compreender como as funcionalidades são distribuídas entre controladores, serviços e middlewares, reforçando a modularidade e manutenibilidade do sistema.
+
+O ator Usuário interage com o Frontend (implementado com Quasar + Vue.js), que se comunica com o Backend API (desenvolvido em Node.js + Express) via REST (JSON/HTTPS). A API é composta por diversos componentes responsáveis por áreas específicas da lógica de negócio:
+
+- Auth Controller: Gerencia autenticação, login e cadastro de usuários, utilizando JWT.
+- Project Controller: Responsável pela criação e edição de projetos de teste.
+- TestCase Controller: Manipula os cenários de teste.
+- Execution Controller: Lida com o processo de execução dos testes.
+- Report Service: Gera relatórios analíticos em PDF/CSV com dados filtrados.
+- File Upload Service: Trata o upload e associação de evidências aos testes.
+- Security Component (Middleware): Implementa camadas de segurança, como validação de JWT, proteção contra CSRF e XSS.
+
+Esses componentes acessam dois contêineres externos:
+
+- Database (PostgreSQL): Armazena todos os dados estruturados da aplicação (usuários, projetos, execuções, cenários e evidências).
+- File Storage (Local ou em Nuvem como AWS S3): Responsável por guardar os arquivos de evidência enviados pelos usuários (imagens, vídeos, documentos).
+
+Essa organização fortalece a separação de responsabilidades, facilita a escalabilidade e melhora a testabilidade individual de cada módulo, promovendo boas práticas de desenvolvimento orientado a serviços.
