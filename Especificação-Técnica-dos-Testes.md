@@ -103,4 +103,7 @@
 
 **Resumo:** testamos para **confiar na plataforma**, **evitar regressões**, **evoluir rápido com segurança** e **manter rastreabilidade**. Em modo **push direto**, a cada mudança rodamos testes, checamos **cobertura ≥ 80%** e passamos pelo **Sonar**; só então liberamos o **deploy**.
 """
-
+<p align="center">
+  <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/casos_de_usos/casos_de%20uso_projetos.png?raw=true" alt="Figura 2 - Casos de uso do gerenciamento de projetos de teste" width="600">
+</p>
+<p align="center"><em>Figura 2 – Casos de uso do gerenciamento de projetos de teste</em></p>
