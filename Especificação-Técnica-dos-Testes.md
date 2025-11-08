@@ -106,4 +106,4 @@
 <p align="center">
   <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/testes/Captura%20de%20tela%202025-11-02%20121738.png" alt="Figura 2 - Casos de uso do gerenciamento de projetos de teste" width="600">
 </p>
-<p align="center"><em>Figura 1 – Cenários de testes unitários</em></p>
+<p align="center"><em>Figura 1 – Cenários de testes unitários do back-end</em></p>
