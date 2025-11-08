@@ -699,3 +699,915 @@ A estrutura permite manutenção, escalabilidade e confiança na qualidade do c�
   <img src="https://github.com/Sommellier/Gerenciamento-de-teste/blob/main/docs/testes/Captura%20de%20tela%202025-11-02%20121738.png" alt="Figura 2 - Casos de uso do gerenciamento de projetos de teste" width="600">
 </p>
 <p align="center"><em>Figura 1 – Cenários de testes unitários do back-end</em></p>
+
+# Documentação de Testes - Frontend
+
+## 1. Stack de Testes
+
+### Ferramentas Utilizadas
+
+#### Vitest
+- **Versão**: 2.1.8
+- **Função**: Executor de testes, assertions e métricas de cobertura
+- **Configuração**: `vitest.config.ts`
+- **Setup**: `testes/setup.ts` (configura mocks globais)
+- **Cobertura**: Relatórios HTML, LCOV e JSON via v8 provider
+
+#### Vue Test Utils
+- **Versão**: 2.4.6
+- **Função**: Utilitários para testar componentes Vue
+- **Uso**: Renderização de componentes, interações, verificação de props/events
+
+#### jsdom
+- **Versão**: 25.0.1
+- **Função**: Ambiente DOM simulado para testes
+- **Configuração**: Definido em `vitest.config.ts` como `environment: 'jsdom'`
+
+#### TypeScript
+- **Versão**: 5.9.2
+- **Função**: Tipagem estática e qualidade de código
+- **Configuração**: `tsconfig.json` e `tsconfig.test.json` com strict mode
+
+#### ESLint
+- **Versão**: 9.14.0
+- **Função**: Análise estática de código
+- **Plugins**: `eslint-plugin-vue`, `@vue/eslint-config-typescript`
+
+---
+
+## 2. Organização e Convenções
+
+### Estrutura de Diretórios
+
+```
+frontend/quasar-project/testes/
+├── setup.ts              # Configuração global de testes
+└── unit/                 # Testes unitários
+    ├── App.spec.ts       # Teste do componente raiz
+    ├── components/       # Testes de componentes
+    │   ├── EssentialLink.spec.ts
+    │   ├── ExampleComponent.spec.ts
+    │   ├── models.spec.ts
+    │   └── scenarios/   # Componentes de cenários
+    │       ├── AttachmentsDialog.spec.ts
+    │       ├── ExecutionDialog.spec.ts
+    │       └── ScenarioDialog.spec.ts
+    ├── pages/            # Testes de páginas/views
+    │   ├── CreatePackage.spec.ts
+    │   ├── Createproject.spec.ts
+    │   ├── CreateScenario.spec.ts
+    │   ├── DashboardPage.spec.ts
+    │   ├── EditPackage.spec.ts
+    │   ├── EditPackagePage.spec.ts
+    │   ├── EditProjectPage.spec.ts
+    │   ├── ErrorNotFound.spec.ts
+    │   ├── ForgotPasswordPage.spec.ts
+    │   ├── InvitesPage.spec.ts
+    │   ├── LoginPage.spec.ts
+    │   ├── PackageDetailsPage.spec.ts
+    │   ├── PackageScenarios.spec.ts
+    │   ├── PackagesPage.spec.ts
+    │   ├── ProfilePage.spec.ts
+    │   ├── ProjectDetails.spec.ts
+    │   ├── ProjectsPage.spec.ts
+    │   ├── RegisterPage.spec.ts
+    │   ├── ResetPasswordPage.spec.ts
+    │   ├── ScenarioDetailsPage.spec.ts
+    │   ├── ScenarioExecutionPage.spec.ts
+    │   └── ScenariosPage.spec.ts
+    ├── router/           # Testes de roteamento
+    │   ├── index.spec.ts
+    │   └── routes.spec.ts
+    ├── services/          # Testes de serviços de API
+    │   ├── api.spec.ts
+    │   ├── ect.service.spec.ts
+    │   ├── execution.service.spec.ts
+    │   ├── invite.service.spec.ts
+    │   ├── package.service.spec.ts
+    │   ├── project-details.service.spec.ts
+    │   ├── project-details.service.mock.spec.ts
+    │   ├── project.service.spec.ts
+    │   └── scenario.service.spec.ts
+    └── utils/             # Testes de utilitários
+        └── helpers.spec.ts
+```
+
+### Convenções de Nomenclatura
+
+- **Arquivos de teste**: `*.spec.ts` (ex: `ProjectDetails.spec.ts`)
+- **Organização por módulo**: Testes espelham a estrutura de `src/`
+- **Estrutura de testes**: `describe` para agrupar, `it` para casos individuais
+
+### Padrões de Isolamento
+
+#### Testes de Componentes (Páginas/Componentes)
+- **Mock de Serviços**: Usa `vi.mock()` para mockar serviços de API
+- **Mock de Quasar**: Mocka `useQuasar()` e componentes Quasar
+- **Mock de Router**: Mocka `useRoute()` e `useRouter()`
+- **Isolamento**: Cada teste é independente, sem dependência de estado anterior
+
+#### Testes de Serviços
+- **Mock do Axios**: Usa `vi.mock()` para mockar o cliente HTTP
+- **Isolamento**: Cada teste verifica chamadas e respostas isoladamente
+
+---
+
+## 3. Estratégia de Mocking
+
+### Mock de Serviços de API
+
+#### Padrão de Mock
+```typescript
+vi.mock('src/services/api', () => ({
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+  },
+}))
+```
+
+#### Uso em Testes
+```typescript
+vi.mocked(api.get).mockResolvedValueOnce({ data: mockProject })
+const result = await projectService.getProject(1)
+expect(api.get).toHaveBeenCalledWith('/projects/1')
+```
+
+### Mock de Quasar
+
+#### Setup Global (`testes/setup.ts`)
+```typescript
+const mockNotify = vi.fn()
+vi.mock('quasar', () => ({
+  useQuasar: () => ({
+    notify: mockNotify,
+  }),
+}))
+```
+
+#### Uso em Componentes
+```typescript
+vi.mock('quasar', () => ({
+  Notify: {
+    create: vi.fn(),
+  },
+  useQuasar: () => ({
+    notify: vi.fn(),
+    dialog: vi.fn(),
+  }),
+}))
+```
+
+### Mock de Vue Router
+
+#### Padrão de Mock
+```typescript
+const mockRoute = {
+  params: { projectId: '1' },
+  query: {},
+}
+
+const mockPush = vi.fn()
+
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual('vue-router')
+  return {
+    ...actual,
+    useRoute: () => mockRoute,
+    useRouter: () => ({
+      push: mockPush,
+    }),
+  }
+})
+```
+
+### Mock de localStorage
+
+#### Padrão de Mock
+```typescript
+const localStorageMock = {
+  getItem: vi.fn(() => 'token-123'),
+  setItem: vi.fn(),
+  removeItem: vi.fn(),
+}
+
+Object.defineProperty(window, 'localStorage', {
+  value: localStorageMock,
+  writable: true,
+})
+```
+
+### Mock de fetch
+
+#### Padrão de Mock
+```typescript
+global.fetch = vi.fn()
+```
+
+---
+
+## 4. Escopo e Critérios por Camada
+
+### Testes de Páginas (Views)
+
+#### Localização
+`testes/unit/pages/`
+
+#### Objetivos
+- Validar renderização de componentes
+- Testar interações do usuário (cliques, inputs, formulários)
+- Verificar chamadas de serviços
+- Testar lifecycle hooks (`onMounted`, `onActivated`, etc.)
+- Validar computed properties e reatividade
+- Testar navegação e redirecionamentos
+
+#### Padrão de Teste
+```typescript
+describe('ProjectDetails', () => {
+  let wrapper: VueWrapper<any>
+
+  beforeEach(() => {
+    vi.mocked(projectDetailsService.getProjectDetails).mockResolvedValueOnce(mockProject)
+    vi.mocked(api.get).mockResolvedValueOnce({ data: mockCurrentUser })
+    
+    wrapper = mount(ProjectDetails, {
+      global: {
+        plugins: [router],
+        stubs: {
+          'q-table': true,
+          'q-btn': true,
+        },
+      },
+    })
+  })
+
+  it('deve carregar detalhes do projeto ao montar', async () => {
+    await wrapper.vm.$nextTick()
+    expect(projectDetailsService.getProjectDetails).toHaveBeenCalledWith(1)
+    expect(wrapper.vm.project).toEqual(mockProject)
+  })
+
+  it('deve remover membro com sucesso', async () => {
+    vi.mocked(api.delete).mockResolvedValueOnce({ data: {} })
+    
+    await wrapper.vm.removeMember(mockMember)
+    await wrapper.vm.$nextTick()
+    
+    expect(api.delete).toHaveBeenCalledWith('/projects/1/members/2')
+    expect(mockNotify).toHaveBeenCalledWith({
+      type: 'positive',
+      message: 'Membro removido com sucesso!',
+    })
+  })
+})
+```
+
+#### Cobertura Típica
+- Renderização inicial
+- Carregamento de dados (`onMounted`, `onActivated`)
+- Interações do usuário (cliques, inputs, selects)
+- Validação de formulários
+- Tratamento de erros
+- Navegação e redirecionamentos
+- Computed properties
+- Lifecycle hooks
+
+### Testes de Componentes
+
+#### Localização
+`testes/unit/components/`
+
+#### Objetivos
+- Validar props e eventos
+- Testar slots
+- Verificar renderização condicional
+- Testar interações internas
+
+#### Padrão de Teste
+```typescript
+describe('ScenarioDialog', () => {
+  it('deve renderizar com props corretas', () => {
+    const wrapper = mount(ScenarioDialog, {
+      props: {
+        modelValue: true,
+        scenario: mockScenario,
+      },
+    })
+    
+    expect(wrapper.props('scenario')).toEqual(mockScenario)
+  })
+
+  it('deve emitir evento ao fechar', async () => {
+    const wrapper = mount(ScenarioDialog, {
+      props: {
+        modelValue: true,
+      },
+    })
+    
+    await wrapper.find('[data-testid="close-btn"]').trigger('click')
+    
+    expect(wrapper.emitted('update:modelValue')).toBeTruthy()
+  })
+})
+```
+
+### Testes de Serviços
+
+#### Localização
+`testes/unit/services/`
+
+#### Objetivos
+- Validar chamadas HTTP corretas
+- Verificar transformação de dados
+- Testar tratamento de erros
+- Validar parâmetros e payloads
+
+#### Padrão de Teste
+```typescript
+describe('project.service', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('deve criar projeto com sucesso', async () => {
+    const mockProject = {
+      id: 1,
+      name: 'Novo Projeto',
+      description: 'Descrição',
+    }
+
+    vi.mocked(api.post).mockResolvedValueOnce({ data: mockProject })
+
+    const result = await projectService.createProject({
+      name: 'Novo Projeto',
+      description: 'Descrição',
+    })
+
+    expect(api.post).toHaveBeenCalledWith('/projects', {
+      name: 'Novo Projeto',
+      description: 'Descrição',
+    })
+    expect(result).toEqual(mockProject)
+  })
+
+  it('deve tratar erro de rede', async () => {
+    vi.mocked(api.post).mockRejectedValueOnce(new Error('Network Error'))
+
+    await expect(
+      projectService.createProject({ name: 'Test' })
+    ).rejects.toThrow('Network Error')
+  })
+})
+```
+
+#### Cobertura Típica
+- Chamadas HTTP (GET, POST, PUT, DELETE)
+- Parâmetros e payloads corretos
+- Transformação de dados
+- Tratamento de erros (rede, 401, 404, 500)
+- Headers e autenticação
+
+### Testes de Router
+
+#### Localização
+`testes/unit/router/`
+
+#### Objetivos
+- Verificar criação de rotas
+- Testar guards de navegação
+- Validar redirecionamentos
+- Testar histórico de navegação
+
+#### Padrão de Teste
+```typescript
+describe('Router Index', () => {
+  it('deve redirecionar para login quando não autenticado', async () => {
+    localStorageMock.getItem.mockReturnValue(null)
+    
+    const router = createRouterInstance()
+    await router.push('/projects')
+    
+    expect(router.currentRoute.value.name).toBe('login')
+  })
+
+  it('deve permitir acesso quando autenticado', async () => {
+    localStorageMock.getItem.mockReturnValue('token-123')
+    
+    const router = createRouterInstance()
+    await router.push('/projects')
+    
+    expect(router.currentRoute.value.name).toBe('projects')
+  })
+})
+```
+
+### Testes de Utilitários
+
+#### Localização
+`testes/unit/utils/`
+
+#### Objetivos
+- Validar funções auxiliares
+- Testar formatação de dados
+- Verificar validações
+- Testar transformações
+
+#### Padrão de Teste
+```typescript
+describe('helpers.ts', () => {
+  describe('getInitials', () => {
+    it('deve retornar iniciais quando há duas palavras', () => {
+      expect(getInitials('João Silva')).toBe('JS')
+    })
+
+    it('deve retornar ? quando name é undefined', () => {
+      expect(getInitials(undefined)).toBe('?')
+    })
+  })
+
+  describe('formatDate', () => {
+    it('deve formatar data corretamente', () => {
+      const date = new Date('2024-01-15')
+      expect(formatDate(date)).toBe('15/01/2024')
+    })
+  })
+})
+```
+
+---
+
+## 5. Configuração
+
+### Vitest Configuration (`vitest.config.ts`)
+
+```typescript
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./testes/setup.ts'],
+    include: [
+      'src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
+      'testes/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'
+    ],
+    exclude: ['node_modules', 'dist', '.idea', '.git', '.cache'],
+    coverage: {
+      provider: 'v8',
+      reportsDirectory: 'coverage',
+      reporter: ['text', 'html', 'lcov', 'json'],
+      all: true,
+      include: ['src/**/*.{ts,tsx,js,vue}'],
+      exclude: [
+        'node_modules/',
+        'testes/',
+        'src/**/*.d.ts',
+        'src/**/*.config.*',
+        'src/**/*.spec.ts',
+      ],
+      lines: 70,
+      functions: 70,
+      branches: 60,
+      statements: 70,
+    },
+  },
+})
+```
+
+### Setup de Testes (`testes/setup.ts`)
+
+```typescript
+import { vi } from 'vitest'
+import { config } from '@vue/test-utils'
+
+// Mock do Quasar
+const mockNotify = vi.fn()
+vi.mock('quasar', () => ({
+  useQuasar: () => ({
+    notify: mockNotify,
+  }),
+}))
+
+// Configuração global do Vue Test Utils
+config.global.mocks = {
+  $q: {
+    notify: mockNotify,
+  },
+}
+```
+
+### Scripts NPM
+
+```json
+{
+  "test": "vitest",
+  "test:ui": "vitest --ui",
+  "test:coverage": "vitest run --coverage",
+  "test:cov": "vitest run --coverage",
+  "test:watch:cov": "vitest --coverage",
+  "test:run": "vitest run"
+}
+```
+
+---
+
+## 6. Métricas e Cobertura
+
+### Cobertura Atual
+
+- **Total de arquivos de teste**: 42 arquivos
+- **Total de casos de teste**: ~1331 casos (estimado)
+- **Cobertura típica**: 70-100% em módulos críticos
+
+### Relatórios
+
+- **Formato**: HTML, LCOV e JSON
+- **Localização**: `frontend/quasar-project/coverage/`
+- **Visualização**: HTML em `coverage/lcov-report/index.html`
+
+### Critérios de Qualidade
+
+- **Linhas**: Mínimo 70% (configurável)
+- **Funções**: Mínimo 70%
+- **Branches**: Mínimo 60%
+- **Statements**: Mínimo 70%
+
+---
+
+## 7. Boas Práticas
+
+### 1. Isolamento de Testes
+- Sempre limpar mocks no `beforeEach`
+- Não depender de ordem de execução
+- Usar dados mockados específicos por teste
+
+### 2. Nomenclatura Clara
+- Descrever o comportamento esperado no nome do teste
+- Agrupar testes relacionados com `describe`
+- Usar `it.each` para testes parametrizados quando apropriado
+
+### 3. Mocks Apropriados
+- Mock apenas o necessário (serviços externos, Quasar, Router)
+- Use dados realistas mas controlados
+- Limpar mocks no `beforeEach`
+
+### 4. Assertions Específicas
+- Verificar chamadas de API com parâmetros corretos
+- Validar estrutura de dados retornados
+- Testar mensagens de erro e notificações
+
+### 5. Renderização de Componentes
+- Usar `mount()` para componentes que precisam de DOM
+- Usar `shallowMount()` quando possível para melhor performance
+- Stub componentes pesados (q-table, q-dialog, etc.)
+
+### 6. Async/Await
+- Sempre aguardar `wrapper.vm.$nextTick()` após mudanças de estado
+- Usar `await` em chamadas assíncronas
+- Aguardar promises de serviços mockados
+
+---
+
+## 8. Exemplos Práticos
+
+### Teste de Página Completo
+
+```typescript
+// testes/unit/pages/ProjectDetails.spec.ts
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { mount, VueWrapper } from '@vue/test-utils'
+import { createRouter, createWebHistory } from 'vue-router'
+import ProjectDetails from 'src/pages/ProjectDetails.vue'
+import * as projectDetailsService from 'src/services/project-details.service'
+import api from 'src/services/api'
+
+// Mock dos serviços
+vi.mock('src/services/project-details.service', () => ({
+  getProjectDetails: vi.fn(),
+  getAvailableReleases: vi.fn(),
+  getProjectMembers: vi.fn(),
+}))
+
+vi.mock('src/services/api', () => ({
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+  },
+}))
+
+// Mock do Quasar
+const mockNotify = vi.fn()
+vi.mock('quasar', () => ({
+  useQuasar: () => ({
+    notify: mockNotify,
+  }),
+}))
+
+// Mock do Router
+const mockRoute = {
+  params: { projectId: '1' },
+  query: {},
+}
+
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual('vue-router')
+  return {
+    ...actual,
+    useRoute: () => mockRoute,
+    useRouter: () => ({
+      push: vi.fn(),
+    }),
+  }
+})
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/projects/:projectId', component: ProjectDetails },
+  ],
+})
+
+describe('ProjectDetails', () => {
+  let wrapper: VueWrapper<any>
+
+  const mockProject = {
+    id: 1,
+    name: 'Projeto Teste',
+    ownerId: 1,
+    members: [
+      { id: 1, name: 'Owner', email: 'owner@example.com', role: 'OWNER' },
+      { id: 2, name: 'Member', email: 'member@example.com', role: 'TESTER' },
+    ],
+  }
+
+  const mockCurrentUser = {
+    id: 1,
+    name: 'Owner',
+    email: 'owner@example.com',
+  }
+
+  beforeEach(async () => {
+    vi.mocked(projectDetailsService.getProjectDetails).mockResolvedValueOnce(mockProject)
+    vi.mocked(api.get).mockResolvedValueOnce({ data: mockCurrentUser })
+
+    wrapper = mount(ProjectDetails, {
+      global: {
+        plugins: [router],
+        stubs: {
+          'q-table': true,
+          'q-btn': true,
+          'q-dialog': true,
+        },
+      },
+    })
+
+    await wrapper.vm.$nextTick()
+    await new Promise(resolve => setTimeout(resolve, 500))
+  })
+
+  it('deve carregar detalhes do projeto ao montar', async () => {
+    expect(projectDetailsService.getProjectDetails).toHaveBeenCalledWith(1)
+    expect(wrapper.vm.project).toEqual(mockProject)
+  })
+
+  it('deve remover membro com sucesso', async () => {
+    vi.mocked(api.delete).mockResolvedValueOnce({ data: {} })
+
+    await wrapper.vm.removeMember(mockProject.members[1])
+    await wrapper.vm.$nextTick()
+
+    expect(api.delete).toHaveBeenCalledWith('/projects/1/members/2')
+    expect(mockNotify).toHaveBeenCalledWith({
+      type: 'positive',
+      message: 'Membro removido com sucesso!',
+      position: 'top',
+    })
+  })
+})
+```
+
+### Teste de Serviço Completo
+
+```typescript
+// testes/unit/services/project.service.spec.ts
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import api from 'src/services/api'
+import { projectService } from 'src/services/project.service'
+
+vi.mock('src/services/api', () => ({
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+  },
+}))
+
+describe('project.service', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  describe('createProject', () => {
+    it('deve criar projeto com sucesso', async () => {
+      const mockProject = {
+        id: 1,
+        ownerId: 1,
+        name: 'Novo Projeto',
+        description: 'Descrição do projeto',
+        createdAt: '2024-01-01T00:00:00Z',
+        updatedAt: '2024-01-01T00:00:00Z',
+      }
+
+      vi.mocked(api.post).mockResolvedValueOnce({ data: mockProject })
+
+      const result = await projectService.createProject({
+        name: 'Novo Projeto',
+        description: 'Descrição do projeto',
+      })
+
+      expect(api.post).toHaveBeenCalledWith('/projects', {
+        name: 'Novo Projeto',
+        description: 'Descrição do projeto',
+      })
+      expect(result).toEqual(mockProject)
+    })
+
+    it('deve tratar erro de rede', async () => {
+      vi.mocked(api.post).mockRejectedValueOnce(new Error('Network Error'))
+
+      await expect(
+        projectService.createProject({ name: 'Test' })
+      ).rejects.toThrow('Network Error')
+    })
+  })
+
+  describe('getProjectReleases', () => {
+    it('deve buscar releases com sucesso', async () => {
+      const mockReleases = ['2024-09', '2024-08', '2024-07']
+
+      vi.mocked(api.get).mockResolvedValueOnce({ data: mockReleases })
+
+      const result = await projectService.getProjectReleases(1)
+
+      expect(api.get).toHaveBeenCalledWith('/projects/1/releases')
+      expect(result).toEqual(mockReleases)
+    })
+  })
+})
+```
+
+### Teste de Utilitário Completo
+
+```typescript
+// testes/unit/utils/helpers.spec.ts
+import { describe, it, expect } from 'vitest'
+import { getInitials, formatDate, getMemberColor } from 'src/utils/helpers'
+
+describe('helpers.ts', () => {
+  describe('getInitials', () => {
+    it('deve retornar iniciais quando há duas palavras', () => {
+      expect(getInitials('João Silva')).toBe('JS')
+      expect(getInitials('Pedro Álvares Cabral')).toBe('PÁ')
+    })
+
+    it('deve retornar ? quando name é undefined', () => {
+      expect(getInitials(undefined)).toBe('?')
+    })
+
+    it('deve retornar as duas primeiras letras quando há apenas uma palavra', () => {
+      expect(getInitials('Maria')).toBe('MA')
+    })
+  })
+
+  describe('formatDate', () => {
+    it('deve formatar data corretamente', () => {
+      const date = new Date('2024-01-15')
+      expect(formatDate(date)).toBe('15/01/2024')
+    })
+  })
+
+  describe('getMemberColor', () => {
+    it('deve retornar cor correta para cada role', () => {
+      expect(getMemberColor('OWNER')).toBe('purple')
+      expect(getMemberColor('MANAGER')).toBe('blue')
+      expect(getMemberColor('TESTER')).toBe('green')
+    })
+  })
+})
+```
+
+---
+
+## 9. Stubs e Mocks Comuns
+
+### Stubs de Componentes Quasar
+
+```typescript
+const stubs = {
+  'q-table': true,
+  'q-btn': true,
+  'q-dialog': true,
+  'q-select': true,
+  'q-input': true,
+  'q-chip': true,
+  'q-tooltip': true,
+  'q-notify': true,
+}
+
+wrapper = mount(Component, {
+  global: {
+    stubs,
+  },
+})
+```
+
+### Mock de Composables Vue
+
+```typescript
+// Mock de useRoute
+const mockRoute = {
+  params: { projectId: '1' },
+  query: {},
+}
+
+vi.mock('vue-router', async () => {
+  const actual = await vi.importActual('vue-router')
+  return {
+    ...actual,
+    useRoute: () => mockRoute,
+  }
+})
+
+// Mock de useQuasar
+vi.mock('quasar', () => ({
+  useQuasar: () => ({
+    notify: vi.fn(),
+    dialog: vi.fn(),
+  }),
+}))
+```
+
+---
+
+## 10. Tratamento de Erros
+
+### Testes de Erro de Rede
+
+```typescript
+it('deve tratar erro de rede', async () => {
+  vi.mocked(api.get).mockRejectedValueOnce(new Error('Network Error'))
+
+  await expect(service.getData()).rejects.toThrow('Network Error')
+})
+```
+
+### Testes de Erro HTTP
+
+```typescript
+it('deve tratar erro 401 (não autenticado)', async () => {
+  const error = {
+    response: {
+      status: 401,
+      data: { message: 'Não autenticado' },
+    },
+  }
+  vi.mocked(api.get).mockRejectedValueOnce(error)
+
+  await expect(service.getData()).rejects.toEqual(error)
+})
+```
+
+### Testes de Notificações de Erro
+
+```typescript
+it('deve mostrar notificação de erro', async () => {
+  vi.mocked(api.post).mockRejectedValueOnce(new Error('Erro ao criar'))
+
+  await wrapper.vm.createItem()
+  await wrapper.vm.$nextTick()
+
+  expect(mockNotify).toHaveBeenCalledWith({
+    type: 'negative',
+    message: 'Erro ao criar',
+    position: 'top',
+  })
+})
+```
+
+---
+
+## 11. Conclusão
+
+Esta documentação descreve a estratégia de testes implementada no frontend da plataforma de gerenciamento de testes. A abordagem combina:
+
+- **Testes unitários** para componentes, serviços e utilitários
+- **Mocks apropriados** para serviços externos, Quasar e Router
+- **Isolamento rigoroso** para garantir reprodutibilidade
+- **Cobertura abrangente** de interações, lifecycle hooks e tratamento de erros
+- **Ambiente DOM simulado** (jsdom) para testes rápidos e confiáveis
+
+A estrutura permite manutenção, escalabilidade e confiança na qualidade do código frontend.
+
+
