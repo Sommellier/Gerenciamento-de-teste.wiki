@@ -551,7 +551,4 @@ npm run prisma:studio   # Abrir Prisma Studio
 
 ---
 
-**Última atualização**: Janeiro 2025
-
-**Versão do Projeto**: 1.0.0
 
