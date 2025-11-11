@@ -515,7 +515,7 @@ Este documento lista todas as tecnologias, frameworks, ferramentas e serviços u
 ## Notas de Desenvolvimento
 
 ### Ambiente de Desenvolvimento
-- **IDE recomendado**: VS Code, WebStorm, ou qualquer editor com suporte TypeScript
+- **IDE recomendado**: VS Code
 - **Extensões úteis**:
   - ESLint
   - Prettier
