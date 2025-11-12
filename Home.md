@@ -31,5 +31,6 @@ A plataforma utiliza tecnologias modernas como Vue.js + Quasar no frontend, Node
 - [Especificação Técnica dos Testes](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/Especificação-Técnica-dos-Testes)
 - [Deploy](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/Deploy)
 - [Guia do usuário](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/5.-Guia-do-Usuário)
+- [Ferramentas de Qualidade e Observabilidade](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/%23-Ferramentas-de-Qualidade-e-Observabilidade
 - [Referências](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/Referências)
 
