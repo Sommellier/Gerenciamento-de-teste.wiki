@@ -1,1 +1,3 @@
-Welcome to the Gerenciamento-de-teste wiki!
+Esta wiki reúne toda a documentação da plataforma de gerenciamento de testes, incluindo visão geral do projeto, arquitetura, guia de instalação, estratégias de testes (backend, frontend e E2E), exemplos práticos e boas práticas de qualidade contínua.
+
+Aqui você encontra o passo a passo para começar a usar o sistema, contribuir com o código, entender os fluxos principais (projetos, pacotes, cenários, execuções) e consultar referências técnicas sempre que precisar.
