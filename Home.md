@@ -28,7 +28,7 @@ A plataforma utiliza tecnologias modernas como Vue.js + Quasar no frontend, Node
 
 - [Descrição do Projeto](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/1.-Descrição-do-projeto)
 - [Especificação Técnica](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/1.1-Especificação-Técnica)
-- [Especificação Técnica dos Testes](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/4.-Especificação-Técnica-dos-Testes)
+- [Especificação Técnica dos Testes](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/1.2-Especificação-Técnica-dos-Testes)
 - [Especificação Técnica dos Testes de Cypress](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/4.1-Especificação-Técnica-dos-Testes-de-Cypress)
 - [Guia do usuário](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/5.-Guia-do-Usuário)
 - [Deploy](https://github.com/Sommellier/Gerenciamento-de-teste/wiki/6.-Deploy)
